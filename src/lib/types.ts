@@ -195,6 +195,19 @@ export type SiteSettingsDoc = {
   landAcknowledgment: string
   privacyContact?: string | null
   social?: { label: string; url: string }[] | null
+  navigation?: { label: string; href: string }[] | null
+  menu?: { label: string; href: string; blurb: string }[] | null
+  footerTitle?: string | null
+  footerAccent?: string | null
+  footerIntro?: string | null
+  footerExploreLabel?: string | null
+  footerVisitLabel?: string | null
+  footerGetInvolvedLabel?: string | null
+  footerPrivacyLabel?: string | null
+  footerAccessibilityLabel?: string | null
+  headerGetInvolvedLabel?: string | null
+  headerSearchLabel?: string | null
+  menuCaption?: string | null
 }
 
 export type HomePageDoc = {
@@ -205,10 +218,72 @@ export type HomePageDoc = {
   pillarsIntro?: string | null
   seedToStoryIntro?: string | null
   gardensIntro?: string | null
+  pillars?: { verb: string; text: string; cta: string; href: string }[] | null
+  focus?: { label: string }[] | null
+  seedEyebrow?: string | null
+  seedTitle?: string | null
+  seedIntro?: string | null
+  seedWaiting?: string | null
+  seedProgress?: string | null
+  seedPlantLabel?: string | null
+  seedDoneLabel?: string | null
+  seasons?: { key: string; label: string; heading: string; tasks: string; crops: string }[] | null
 }
 
 export type MarketplaceDoc = {
   intro?: string | null
   currentPhase?: string | null
   categories?: { label: string }[] | null
+}
+
+export type PageContentDoc = {
+  ourRootsEyebrow?: string | null
+  ourRootsTitle?: string | null
+  ourRootsIntro?: string | null
+  ourRootsWhyEyebrow?: string | null
+  ourRootsWhyTitle?: string | null
+  ourRootsWhyOne?: string | null
+  ourRootsWhyTwo?: string | null
+  ourRootsValues?: { title: string; text: string }[] | null
+  learnEyebrow?: string | null
+  learnTitle?: string | null
+  learnIntro?: string | null
+  learnEmptyTitle?: string | null
+  learnEmptyText?: string | null
+  landEyebrow?: string | null
+  landTitle?: string | null
+  landIntro?: string | null
+  landSitesIntro?: string | null
+  landPrinciples?: { label: string }[] | null
+  foodEyebrow?: string | null
+  foodTitle?: string | null
+  foodIntro?: string | null
+  foodRecipesIntro?: string | null
+  foodStoriesIntro?: string | null
+  foodwaysIntro?: string | null
+  eventsEyebrow?: string | null
+  eventsTitle?: string | null
+  eventsIntro?: string | null
+  eventsEmptyText?: string | null
+  involvedEyebrow?: string | null
+  involvedTitle?: string | null
+  involvedIntro?: string | null
+  involvedVolunteerIntro?: string | null
+  involvedRoles?: { label: string }[] | null
+  involvedContributeIntro?: string | null
+  marketplaceEyebrow?: string | null
+  marketplaceTitle?: string | null
+  marketplaceCategoryIntro?: string | null
+  marketplaceRoadmapIntro?: string | null
+  marketplaceProducerIntro?: string | null
+  privacyEyebrow?: string | null
+  privacyTitle?: string | null
+  privacyIntro?: string | null
+  privacyBody?: RichTextValue
+  accessibilityEyebrow?: string | null
+  accessibilityTitle?: string | null
+  accessibilityIntro?: string | null
+  accessibilityBody?: RichTextValue
+  sharedCtaTitle?: string | null
+  sharedCtaText?: string | null
 }

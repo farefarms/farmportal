@@ -25,7 +25,7 @@ import {
 } from './collections/Submissions'
 import { Topics } from './collections/Topics'
 import { Users } from './collections/Users'
-import { HomePage, MarketplaceSettings, SiteSettings } from './globals'
+import { HomePage, MarketplaceSettings, PageContent, SiteSettings } from './globals'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -65,7 +65,7 @@ export default buildConfig({
     Media,
     Users,
   ],
-  globals: [HomePage, SiteSettings, MarketplaceSettings],
+  globals: [HomePage, SiteSettings, MarketplaceSettings, PageContent],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
 import { getSiteSettings } from '@/lib/queries'
-import { NAV, POSITIONING } from '@/lib/site'
+import { NAV as FALLBACK_NAV, POSITIONING } from '@/lib/site'
 import { SubscribeForm } from './forms/Forms'
 import { BrandMark } from './ui'
 
@@ -16,10 +16,10 @@ export async function Footer() {
         <div className="ftr__grid">
           <div>
             <h2 className="ftr__title">
-              Grow with us. <span>Season by season.</span>
+              {settings.footerTitle || 'Grow with us.'} <span>{settings.footerAccent || 'Season by season.'}</span>
             </h2>
             <p className="mt-5 mw-md" style={{ color: 'rgb(244 237 225 / 0.75)' }}>
-              Updates from the garden, new learning resources, upcoming gatherings, and marketplace news.
+              {settings.footerIntro || 'Updates from the garden, new learning resources, upcoming gatherings, and marketplace news.'}
             </p>
             <div className="mt-8 mw-md">
               <SubscribeForm dark idPrefix="footer" />
@@ -28,22 +28,22 @@ export async function Footer() {
 
           <nav aria-labelledby="ftr-explore">
             <h3 className="ftr__h" id="ftr-explore">
-              Explore
+              {settings.footerExploreLabel || 'Explore'}
             </h3>
             <ul className="ftr__links">
-              {NAV.map((item) => (
+              {(settings.navigation?.length ? settings.navigation : FALLBACK_NAV).map((item) => (
                 <li key={item.href}>
                   <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
               <li>
-                <Link href="/get-involved">Get Involved</Link>
+                <Link href="/get-involved">{settings.footerGetInvolvedLabel || 'Get Involved'}</Link>
               </li>
             </ul>
           </nav>
 
           <div>
-            <h3 className="ftr__h">Visit</h3>
+            <h3 className="ftr__h">{settings.footerVisitLabel || 'Visit'}</h3>
             <address className="ftr__address">
               {settings.gardenName}
               {addressLines.map((line) => (
@@ -72,8 +72,8 @@ export async function Footer() {
             © {new Date().getFullYear()} FARE Farms. {POSITIONING}
           </p>
           <div className="ftr__legal">
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/accessibility">Accessibility</Link>
+            <Link href="/privacy">{settings.footerPrivacyLabel || 'Privacy'}</Link>
+            <Link href="/accessibility">{settings.footerAccessibilityLabel || 'Accessibility'}</Link>
             <Link href="/admin">Team login</Link>
           </div>
         </div>

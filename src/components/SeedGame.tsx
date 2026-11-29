@@ -7,16 +7,32 @@ import { mountSeedGame } from '@/lib/enhance/seedGame'
 import { Icon, Words } from './ui'
 
 /** "Every garden starts with one small act." — tap the soil to plant. */
-export function SeedGame() {
+export function SeedGame({
+  eyebrow = 'Try it — plant a seed',
+  title = 'Every garden starts with *one small act.*',
+  intro = 'Tap the soil to plant. Watch what grows when many hands join in — that’s how a community garden begins.',
+  waiting = 'Your plot is waiting',
+  progress = 'Plant 6 to grow a garden',
+  plantLabel = 'Plant a seed',
+  doneLabel = 'Grow the real thing with us',
+}: {
+  eyebrow?: string
+  title?: string
+  intro?: string
+  waiting?: string
+  progress?: string
+  plantLabel?: string
+  doneLabel?: string
+}) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => (ref.current ? mountSeedGame(ref.current) : undefined), [])
   return (
     <div ref={ref} className="seed" data-seed-game>
       <div>
-        <p className="label" style={{ color: 'var(--clay-ink)' }}>Try it — plant a seed</p>
-        <Words className="h-lg mt-4" text="Every garden starts with *one small act.*" />
+        <p className="label" style={{ color: 'var(--clay-ink)' }}>{eyebrow}</p>
+        <Words className="h-lg mt-4" text={title} />
         <p className="lead lead--sm mt-5 mw-md" data-reveal>
-          Tap the soil to plant. Watch what grows when many hands join in — that’s how a community garden begins.
+          {intro}
         </p>
         <div className="seed__progress" data-reveal>
           <div className="seed__ring">
@@ -30,16 +46,16 @@ export function SeedGame() {
           </div>
           <div aria-live="polite">
             <p style={{ fontFamily: 'var(--font-display)', fontWeight: 600 }} data-seed-status>
-              Your plot is waiting
+              {waiting}
             </p>
             <p className="small soft" data-seed-sub>
-              Plant 6 to grow a garden
+              {progress}
             </p>
           </div>
         </div>
         <div className="row mt-6">
           <button type="button" className="pill-btn pill-btn--leaf" data-seed-plant>
-            Plant a seed <Icon name="sprout" />
+            {plantLabel} <Icon name="sprout" />
           </button>
           <button type="button" className="pill-btn" style={{ background: 'transparent', boxShadow: 'inset 0 0 0 1px rgb(30 26 22 / .25)', color: 'var(--soil)' }} data-seed-reset hidden>
             Start over
@@ -47,7 +63,7 @@ export function SeedGame() {
         </div>
         <p className="seed__done" data-seed-done hidden>
           <Link href="/get-involved" className="link">
-            Grow the real thing with us →
+            {doneLabel} →
           </Link>
         </p>
       </div>

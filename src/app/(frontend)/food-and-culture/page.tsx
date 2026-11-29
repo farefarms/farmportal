@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 import { RecipeCard, StoryCard } from '@/components/cards'
 import { Cta } from '@/components/Cta'
 import { Btn, Eyebrow, Marquee, pad2, PageHero, SectionHead, Words } from '@/components/ui'
-import { listRecipes, listStories } from '@/lib/queries'
+import { getPageContent, listRecipes, listStories } from '@/lib/queries'
 
 export const revalidate = 300
 
@@ -22,16 +22,16 @@ const STEPS = [
 ]
 
 export default async function FoodCulturePage() {
-  const [recipes, stories] = await Promise.all([listRecipes(), listStories()])
+  const [recipes, stories, page] = await Promise.all([listRecipes(), listStories(), getPageContent()])
 
   return (
     <>
       <PageHero
         id="food-title"
         tone="clay"
-        eyebrow="Food & Culture"
-        title="Food is *culture.*"
-        intro="Ancestral recipes, African and diasporic food traditions, oral histories, and cultural storytelling — connecting the practices we teach with the histories that give them meaning."
+        eyebrow={page.foodEyebrow || 'Food & Culture'}
+        title={page.foodTitle || 'Food is *culture.*'}
+        intro={page.foodIntro || 'Ancestral recipes, African and diasporic food traditions, oral histories, and cultural storytelling — connecting the practices we teach with the histories that give them meaning.'}
       >
         <nav aria-label="On this page" className="row">
           <Btn href="#recipes" variant="cream" icon="arrow-down">
@@ -49,7 +49,7 @@ export default async function FoodCulturePage() {
       <Marquee items={['Okra soup', 'Red-red', 'Callaloo', 'Millet porridge']} tilt />
 
       <section id="recipes" className="wrap sec" aria-labelledby="recipes-title">
-        <SectionHead eyebrow="Ancestral recipes" id="recipes-title" title="Recipes from *our community.*" intro="Each recipe is shared by a community cook, credited to them, and linked to the crops it comes from." />
+        <SectionHead eyebrow="Ancestral recipes" id="recipes-title" title="Recipes from *our community.*" intro={page.foodRecipesIntro || 'Each recipe is shared by a community cook, credited to them, and linked to the crops it comes from.'} />
         {recipes.length ? (
           <div className="cols cols--3" style={{ '--gap': '3rem 1.5rem' } as CSSProperties}>
             {recipes.map((r, i) => (
@@ -82,7 +82,7 @@ export default async function FoodCulturePage() {
             <Eyebrow>Oral histories</Eyebrow>
             <Words id="stories-title" className="h-xl mt-6" text="Stories held *with care.*" />
             <p className="lead mt-6 mw-lg" data-reveal>
-              Stories stay private until there is documented permission and a cultural review is complete.
+              {page.foodStoriesIntro || 'Stories stay private until there is documented permission and a cultural review is complete.'}
             </p>
             <ol className="lines mt-10" data-reveal>
               {STEPS.map((s, i) => (
@@ -130,7 +130,7 @@ export default async function FoodCulturePage() {
           </div>
           <div className="stack" style={{ '--gap': '1.5rem', alignItems: 'flex-start' } as CSSProperties} data-reveal>
             <p className="lead">
-              Essays on African and diasporic food traditions — how crops are grown, preserved, cooked, and shared — sourced and reviewed in the Knowledge Library.
+              {page.foodwaysIntro || 'Essays on African and diasporic food traditions — how crops are grown, preserved, cooked, and shared — sourced and reviewed in the Knowledge Library.'}
             </p>
             <Btn href="/learn?topic=community-knowledge#results" variant="leaf">
               Explore the library

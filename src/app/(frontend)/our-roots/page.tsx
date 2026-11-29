@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 
 import { Cta } from '@/components/Cta'
 import { Btn, Eyebrow, Marquee, PageHero, pad2, Photo, SectionHead, Words } from '@/components/ui'
-import { listPartners, listPeople, listTopics } from '@/lib/queries'
+import { getPageContent, listPartners, listPeople, listTopics } from '@/lib/queries'
 import { DESCRIPTION } from '@/lib/site'
 
 export const revalidate = 300
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/our-roots' },
 }
 
-const VALUES = [
+const FALLBACK_VALUES = [
   { title: 'Food Sovereignty', text: 'Communities deciding what they grow, eat, and share — on their own terms.' },
   { title: 'Cultural Preservation', text: 'Keeping heritage crops, recipes, music, and stories alive and visible.' },
   { title: 'Environmental Stewardship', text: 'Caring for soil, water, and pollinators with regenerative practices.' },
@@ -22,12 +22,13 @@ const VALUES = [
 ]
 
 export default async function OurRootsPage() {
-  const [people, partners, topics] = await Promise.all([listPeople(), listPartners(), listTopics()])
+  const [people, partners, topics, page] = await Promise.all([listPeople(), listPartners(), listTopics(), getPageContent()])
+  const values = page.ourRootsValues?.length ? page.ourRootsValues : FALLBACK_VALUES
   const heritageTopic = topics.find((t) => t.slug === 'african-agricultural-heritage')
 
   return (
     <>
-      <PageHero id="roots-title" eyebrow="Our Roots" title="Rooted in *ancestral knowledge.* Growing *food sovereignty.*" intro={DESCRIPTION} />
+      <PageHero id="roots-title" eyebrow={page.ourRootsEyebrow || 'Our Roots'} title={page.ourRootsTitle || 'Rooted in *ancestral knowledge.* Growing *food sovereignty.*'} intro={page.ourRootsIntro || DESCRIPTION} />
 
       <section className="wrap sec" aria-labelledby="why-title">
         <div className="split split--even" style={{ alignItems: 'center' }}>
@@ -35,14 +36,14 @@ export default async function OurRootsPage() {
             <Photo tone="clay" art="voices" style={{ position: 'absolute', inset: 0 }} />
           </div>
           <div>
-            <Eyebrow>Why we exist</Eyebrow>
-            <Words id="why-title" className="h-lg mt-6" text="Land holds *memory.* We help communities return to it." />
+            <Eyebrow>{page.ourRootsWhyEyebrow || 'Why we exist'}</Eyebrow>
+            <Words id="why-title" className="h-lg mt-6" text={page.ourRootsWhyTitle || 'Land holds *memory.* We help communities return to it.'} />
             <div className="stack mt-8" style={{ '--gap': '1.25rem' } as CSSProperties} data-reveal>
               <p className="lead lead--sm">
-                For many Black and diasporic families, farming is ancestral knowledge — carried across oceans, through displacement, and into cities where land access is rare. In Vancouver, places like Hogan’s Alley remind us how quickly community spaces can disappear.
+                {page.ourRootsWhyOne || 'For many Black and diasporic families, farming is ancestral knowledge — carried across oceans, through displacement, and into cities where land access is rare. In Vancouver, places like Hogan’s Alley remind us how quickly community spaces can disappear.'}
               </p>
               <p className="lead lead--sm">
-                FARE Farms creates places where that knowledge can take root again: gardens, gathering spaces, and cultural landmarks designed with community, for community — while learning from the responsibilities of stewardship on Indigenous lands.
+                {page.ourRootsWhyTwo || 'FARE Farms creates places where that knowledge can take root again: gardens, gathering spaces, and cultural landmarks designed with community, for community — while learning from the responsibilities of stewardship on Indigenous lands.'}
               </p>
             </div>
           </div>
@@ -54,7 +55,7 @@ export default async function OurRootsPage() {
       <section className="wrap sec" aria-labelledby="values-title">
         <Eyebrow id="values-title">Our values</Eyebrow>
         <ul className="cells cells--2 mt-12" data-reveal>
-          {VALUES.map((v, i) => (
+          {values.map((v, i) => (
             <li key={v.title} className="cell cell--lg cell--hover">
               <span className="cell__no">{pad2(i + 1)}</span>
               <h3 className="h-md mt-4">{v.title}</h3>

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 
 import { PageHero } from '@/components/ui'
-import { getSiteSettings } from '@/lib/queries'
+import { RichText } from '@/components/RichText'
+import { getPageContent, getSiteSettings } from '@/lib/queries'
 
 export const metadata: Metadata = {
   title: 'Privacy notice',
@@ -14,12 +15,13 @@ export const metadata: Metadata = {
  * before launch — this is not legal advice.
  */
 export default async function PrivacyPage() {
-  const settings = await getSiteSettings()
+  const [settings, page] = await Promise.all([getSiteSettings(), getPageContent()])
   const contact = settings.privacyContact || settings.contactEmail
   return (
     <>
-      <PageHero id="privacy-title" compact eyebrow="Privacy" title="Your information, *your choice.*" intro="How FARE Farms collects, uses and protects the information you share with us." />
+      <PageHero id="privacy-title" compact eyebrow={page.privacyEyebrow || 'Privacy'} title={page.privacyTitle || 'Your information, *your choice.*'} intro={page.privacyIntro || 'How FARE Farms collects, uses and protects the information you share with us.'} />
       <section className="wrap wrap--narrow sec">
+      {page.privacyBody ? <RichText data={page.privacyBody} /> : (
       <div className="prose">
         <p>
           FARE Farms collects only the information you choose to give us through this website, and uses it only for the purpose you gave it for.
@@ -48,6 +50,7 @@ export default async function PrivacyPage() {
           You can ask to see, correct or delete your information, or unsubscribe, at any time by emailing <a href={`mailto:${contact}`}>{contact}</a>.
         </p>
       </div>
+      )}
       </section>
     </>
   )
