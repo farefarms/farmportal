@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { EventRow } from '@/components/cards'
 import { Cta } from '@/components/Cta'
 import { Btn, PageHero, SectionHead } from '@/components/ui'
-import { listEvents } from '@/lib/queries'
+import { getPageContent, listEvents } from '@/lib/queries'
 import { EVENT_CATEGORY_LABELS } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Searc
   const sp = await searchParams
   const category = typeof sp.category === 'string' && EVENT_CATEGORY_LABELS[sp.category] ? sp.category : ''
   const includePast = sp.past === '1'
-  const events = await listEvents({ category, includePast })
+  const [events, page] = await Promise.all([listEvents({ category, includePast }), getPageContent()])
 
   const href = (next: { category?: string; past?: boolean }) => {
     const params = new URLSearchParams()
@@ -35,9 +35,9 @@ export default async function EventsPage({ searchParams }: { searchParams: Searc
     <>
       <PageHero
         id="ev-title"
-        eyebrow="Events & Community"
-        title="Come for the garden. *Stay for the people.*"
-        intro="Workshops, harvest feasts, volunteer days, and youth labs — there’s always a reason to gather on the land."
+        eyebrow={page.eventsEyebrow || 'Events & Community'}
+        title={page.eventsTitle || 'Come for the garden. *Stay for the people.*'}
+        intro={page.eventsIntro || 'Workshops, harvest feasts, volunteer days, and youth labs — there’s always a reason to gather on the land.'}
       >
         <nav aria-label="On this page" className="row">
           <Btn href="#calendar" variant="sun" icon="arrow-down">
@@ -79,7 +79,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Searc
         ) : (
           <div className="empty">
             <p className="h-md">No confirmed events here yet.</p>
-            <p className="lead lead--sm mt-3 mw-xl">New gatherings are posted as soon as dates and places are confirmed. Join the newsletter to hear first.</p>
+            <p className="lead lead--sm mt-3 mw-xl">{page.eventsEmptyText || 'New gatherings are posted as soon as dates and places are confirmed. Join the newsletter to hear first.'}</p>
           </div>
         )}
       </section>

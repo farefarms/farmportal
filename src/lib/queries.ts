@@ -11,6 +11,7 @@ import type {
   HomePageDoc,
   MarketplaceDoc,
   PartnerDoc,
+  PageContentDoc,
   PersonDoc,
   ProjectDoc,
   RecipeDoc,
@@ -64,6 +65,7 @@ export const getSiteSettings = cache(() =>
 )
 export const getHomePage = cache(() => findGlobal<HomePageDoc>('home-page', {}))
 export const getMarketplace = cache(() => findGlobal<MarketplaceDoc>('marketplace-settings', {}))
+export const getPageContent = cache(() => findGlobal<PageContentDoc>('page-content', {}))
 
 /* ---------- Knowledge ---------- */
 

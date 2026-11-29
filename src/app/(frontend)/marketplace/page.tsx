@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 
 import { ProducerForm, SubscribeForm } from '@/components/forms/Forms'
 import { Eyebrow, pad2, PageHero, SectionHead, SproutMark, Words } from '@/components/ui'
-import { getMarketplace } from '@/lib/queries'
+import { getMarketplace, getPageContent } from '@/lib/queries'
 
 export const revalidate = 300
 
@@ -23,13 +23,13 @@ const PHASES = [
 const CAT_BG = ['var(--leaf)', 'var(--clay)', 'var(--sun)', 'var(--soil)', '#2d6146']
 
 export default async function MarketplacePage() {
-  const market = await getMarketplace()
+  const [market, page] = await Promise.all([getMarketplace(), getPageContent()])
   const categories = (market.categories ?? []).map((c) => c.label)
   const current = market.currentPhase ?? '1'
 
   return (
     <>
-      <PageHero id="mk-title" tone="soil" eyebrow="Coming soon" title="FARE *Marketplace.*" intro={market.intro}>
+      <PageHero id="mk-title" tone="soil" eyebrow={page.marketplaceEyebrow || 'Coming soon'} title={page.marketplaceTitle || 'FARE *Marketplace.*'} intro={market.intro}>
         <div id="updates" style={{ maxWidth: '34rem', scrollMarginTop: '8rem' }}>
           <p className="small" style={{ color: 'rgb(244 237 225 / 0.85)', marginBottom: '0.875rem' }}>
             We’re not taking orders yet — sign up to hear first when we open.
@@ -43,7 +43,7 @@ export default async function MarketplacePage() {
           eyebrow="What you’ll find"
           id="find-title"
           title="Rooted in *learning.*"
-          intro="Every product will link to what it teaches — crop profiles, growing guides, and the stories behind it — and support community growers and makers."
+          intro={page.marketplaceCategoryIntro || 'Every product will link to what it teaches — crop profiles, growing guides, and the stories behind it — and support community growers and makers.'}
         />
         <ul className="cols cols--auto" style={{ listStyle: 'none', margin: 0, padding: 0, '--min': '13rem' } as CSSProperties}>
           {categories.map((c, i) => (
@@ -81,7 +81,7 @@ export default async function MarketplacePage() {
             eyebrow="Roadmap"
             id="road-title"
             title="How the marketplace *will grow.*"
-            intro="Checkout opens only once food and seed regulations, taxes, privacy, payments, shipping, refunds, and producer agreements are in place."
+            intro={page.marketplaceRoadmapIntro || 'Checkout opens only once food and seed regulations, taxes, privacy, payments, shipping, refunds, and producer agreements are in place.'}
           />
           <ol className="cells cells--4" data-reveal>
             {PHASES.map((p) => {
@@ -112,7 +112,7 @@ export default async function MarketplacePage() {
             <Eyebrow>Producer interest</Eyebrow>
             <Words id="prod-title" className="h-lg mt-6" text="Grow or make something *we should carry?*" />
             <p className="lead mt-6" data-reveal>
-              We’re building the marketplace with local growers, farmers, and artisans. Tell us about your work.
+              {page.marketplaceProducerIntro || 'We’re building the marketplace with local growers, farmers, and artisans. Tell us about your work.'}
             </p>
           </div>
           <div className="form-panel" style={{ color: 'var(--soil)' }} data-reveal>

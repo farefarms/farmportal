@@ -24,7 +24,16 @@ const currentSeason = () => {
 }
 
 /** "The growing year" — a season switcher for coastal BC. */
-export function SeasonCalendar() {
+export function SeasonCalendar({ seasons }: { seasons?: { key: string; label: string; heading: string; tasks: string; crops: string }[] }) {
+  const configured = seasons?.length
+    ? seasons.map((s) => ({
+        key: s.key,
+        label: s.label,
+        heading: s.heading,
+        tasks: s.tasks.split('\n').map((t) => t.trim()).filter(Boolean),
+        crops: s.crops.split('\n').map((c) => c.trim()).filter(Boolean),
+      }))
+    : SEASONS
   const ref = useRef<HTMLDivElement>(null)
   const active = currentSeason()
   useEffect(() => (ref.current ? initSeasons(ref.current) : undefined), [])
@@ -32,14 +41,14 @@ export function SeasonCalendar() {
     <div ref={ref} className="season grain" data-season={active} data-reveal>
       <div className="season__inner">
         <div className="season__tabs" role="group" aria-label="Choose a season">
-          {SEASONS.map((s) => (
+          {configured.map((s) => (
             <button key={s.key} type="button" className="season__tab" data-season-tab={s.key} aria-pressed={s.key === active}>
               {s.label}
             </button>
           ))}
         </div>
         <div aria-live="polite">
-          {SEASONS.map((s) => (
+          {configured.map((s) => (
             <div key={s.key} className="season__panel" data-season-panel={s.key} hidden={s.key !== active}>
               <div>
                 <p className="season__kicker">{s.label} on the coast</p>

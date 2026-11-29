@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react'
 import { GardenCard } from '@/components/cards'
 import { Cta } from '@/components/Cta'
 import { Btn, Eyebrow, Icon, pad2, PageHero, SectionHead, Words } from '@/components/ui'
-import { listGuides, listProjects } from '@/lib/queries'
+import { getPageContent, listGuides, listProjects } from '@/lib/queries'
 import { PRACTICE_LABELS } from '@/lib/site'
 
 export const revalidate = 300
@@ -16,18 +16,19 @@ export const metadata: Metadata = {
   alternates: { canonical: '/land-and-gardens' },
 }
 
-const PRINCIPLES = ['Reciprocal stewardship', 'Ecological responsibility', 'Indigenous sovereignty', 'Sustainable growing practices', 'Respectful knowledge exchange']
+const FALLBACK_PRINCIPLES = ['Reciprocal stewardship', 'Ecological responsibility', 'Indigenous sovereignty', 'Sustainable growing practices', 'Respectful knowledge exchange']
 
 export default async function GardensPage() {
-  const [projects, guides] = await Promise.all([listProjects(), listGuides()])
+  const [projects, guides, page] = await Promise.all([listProjects(), listGuides(), getPageContent()])
+  const principles = page.landPrinciples?.length ? page.landPrinciples.map((item) => item.label) : FALLBACK_PRINCIPLES
 
   return (
     <>
       <PageHero
         id="gardens-title"
-        eyebrow="Land & Gardens"
-        title="Our gardens are *living classrooms.*"
-        intro="Our growing spaces support hands-on education, intergenerational learning, ecological care, and cultural connection."
+        eyebrow={page.landEyebrow || 'Land & Gardens'}
+        title={page.landTitle || 'Our gardens are *living classrooms.*'}
+        intro={page.landIntro || 'Our growing spaces support hands-on education, intergenerational learning, ecological care, and cultural connection.'}
       >
         <nav aria-label="On this page" className="row">
           <Btn href="#sites" variant="sun" icon="arrow-down">
@@ -40,7 +41,7 @@ export default async function GardensPage() {
       </PageHero>
 
       <section id="sites" className="wrap sec" aria-labelledby="sites-title">
-        <SectionHead eyebrow="Where we grow" id="sites-title" title="Growing *landmarks* for generations." intro="Each site is designed with community and our partners. Details appear here once they’re confirmed." />
+        <SectionHead eyebrow="Where we grow" id="sites-title" title="Growing *landmarks* for generations." intro={page.landSitesIntro || 'Each site is designed with community and our partners. Details appear here once they’re confirmed.'} />
         {projects.length ? (
           <div className="cols cols--2" style={{ '--gap': '3.5rem 1.5rem' } as CSSProperties}>
             {projects.map((p, i) => (
@@ -62,7 +63,7 @@ export default async function GardensPage() {
               Exploring relationships between African-descended communities, Indigenous peoples, and the land.
             </p>
             <ol className="lines mt-10" data-reveal>
-              {PRINCIPLES.map((p, i) => (
+              {principles.map((p, i) => (
                 <li key={p}>
                   <span className="lines__row">
                     <span className="lines__no">{pad2(i + 1)}</span>

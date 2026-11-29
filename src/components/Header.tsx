@@ -5,14 +5,30 @@ import { usePathname } from 'next/navigation'
 import { type CSSProperties, useEffect, useRef } from 'react'
 
 import { initMenu, type MenuApi } from '@/lib/enhance/menu'
-import { MENU, NAV, POSITIONING } from '@/lib/site'
+import { MENU as FALLBACK_MENU, NAV as FALLBACK_NAV, POSITIONING } from '@/lib/site'
 import { Icon, Logo, Photo } from './ui'
 
 const isCurrent = (pathname: string, href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`))
 
 const DEFAULT_CAPTION = 'Afro-Indigenous agricultural heritage, growing on the coast.'
 
-export function Header({ email = 'hello@farefarms.ca', place = 'Vancouver, BC' }: { email?: string; place?: string }) {
+export function Header({
+  email = 'hello@farefarms.ca',
+  place = 'Vancouver, BC',
+  navigation,
+  menu: menuItems,
+  getInvolvedLabel = 'Get Involved',
+  searchLabel = 'Search the Knowledge Library',
+  menuCaption = DEFAULT_CAPTION,
+}: {
+  email?: string
+  place?: string
+  navigation?: { label: string; href: string }[]
+  menu?: { label: string; href: string; blurb: string }[]
+  getInvolvedLabel?: string
+  searchLabel?: string
+  menuCaption?: string
+}) {
   const pathname = usePathname() || '/'
   const ref = useRef<HTMLElement>(null)
   const menu = useRef<MenuApi | null>(null)
@@ -37,7 +53,7 @@ export function Header({ email = 'hello@farefarms.ca', place = 'Vancouver, BC' }
 
         <nav className="hdr__nav" aria-label="Primary">
           <ul>
-            {NAV.filter((n) => n.href !== '/').map((item) => (
+            {(navigation?.length ? navigation : FALLBACK_NAV).filter((n) => n.href !== '/').map((item) => (
               <li key={item.href}>
                 <Link href={item.href} aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}>
                   {item.label}
@@ -48,11 +64,11 @@ export function Header({ email = 'hello@farefarms.ca', place = 'Vancouver, BC' }
         </nav>
 
         <div className="hdr__actions">
-          <Link href="/learn" className="hdr__search" aria-label="Search the Knowledge Library">
+          <Link href="/learn" className="hdr__search" aria-label={searchLabel}>
             <Icon name="search" size={17} />
           </Link>
           <Link href="/get-involved" className="hdr__cta">
-            Get Involved <Icon name="arrow-up-right" />
+            {getInvolvedLabel} <Icon name="arrow-up-right" />
           </Link>
           <button type="button" className="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="site-menu">
             <span className="menu-btn__label" data-menu-label>
@@ -72,13 +88,13 @@ export function Header({ email = 'hello@farefarms.ca', place = 'Vancouver, BC' }
             <div className="menu__visual" aria-hidden="true">
               <Photo tone="leaf" art="sprout" label={false} style={{ position: 'absolute', inset: 0 }} />
               <p className="menu__caption" data-menu-caption>
-                {DEFAULT_CAPTION}
+                {menuCaption}
               </p>
             </div>
             <div className="menu__body">
               <nav aria-label="Site menu">
                 <ul className="menu__list">
-                  {MENU.map((item, i) => (
+                  {(menuItems?.length ? menuItems : FALLBACK_MENU).map((item, i) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}

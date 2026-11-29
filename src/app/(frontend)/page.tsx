@@ -12,14 +12,14 @@ import { DESCRIPTION, RESOURCE_TYPE_LABELS, SITE_NAME, SITE_URL } from '@/lib/si
 
 export const revalidate = 300
 
-const PILLARS = [
+const FALLBACK_PILLARS = [
   { verb: 'Learn', text: 'Discover agricultural heritage.', cta: 'Knowledge Library', href: '/learn' },
   { verb: 'Grow', text: 'Learn culturally meaningful growing practices.', cta: 'Growing guides', href: '/learn#growing-calendar' },
   { verb: 'Preserve', text: 'Care for the land.', cta: 'Land stewardship', href: '/land-and-gardens#stewardship' },
   { verb: 'Share', text: 'Build community.', cta: 'Events & community', href: '/events' },
 ]
 
-const FOCUS = ['Agricultural Knowledge', 'Food Sovereignty', 'Cultural Preservation', 'Community Stewardship']
+const FALLBACK_FOCUS = ['Agricultural Knowledge', 'Food Sovereignty', 'Cultural Preservation', 'Community Stewardship']
 
 /** Sprouts along the horizon of the placeholder hero scene. */
 const HorizonCrops = () => (
@@ -53,6 +53,8 @@ export default async function HomePage() {
   ])
   const ancestral = home.headline === 'ancestral'
   const lines = ancestral ? ['Rooted in', 'Ancestral Knowledge.', 'Growing Food Sovereignty.'] : ['Rooted in Culture.', 'Growing Our Future.']
+  const pillars = home.pillars?.length ? home.pillars : FALLBACK_PILLARS
+  const focus = home.focus?.length ? home.focus.map((item) => item.label) : FALLBACK_FOCUS
 
   return (
     <>
@@ -116,7 +118,7 @@ export default async function HomePage() {
         </a>
       </section>
 
-      <Marquee items={FOCUS} tilt />
+      <Marquee items={focus} tilt />
 
       {/* Our roots run deep + Learn. Grow. Preserve. Share. */}
       <section id="roots" className="wrap sec" aria-labelledby="roots-title">
@@ -144,7 +146,7 @@ export default async function HomePage() {
           </p>
         </div>
         <ul className="cells cells--4" data-reveal>
-          {PILLARS.map((p) => (
+          {pillars.map((p) => (
             <li key={p.verb} style={{ display: 'flex' }}>
               <Link href={p.href} className="cell" style={{ flex: 1 }}>
                 <span className="cell__big">{p.verb}</span>
@@ -222,7 +224,15 @@ export default async function HomePage() {
 
       {/* Plant a seed */}
       <section className="wrap sec" aria-label="Plant a seed">
-        <SeedGame />
+        <SeedGame
+          eyebrow={home.seedEyebrow ?? undefined}
+          title={home.seedTitle ?? undefined}
+          intro={home.seedIntro ?? undefined}
+          waiting={home.seedWaiting ?? undefined}
+          progress={home.seedProgress ?? undefined}
+          plantLabel={home.seedPlantLabel ?? undefined}
+          doneLabel={home.seedDoneLabel ?? undefined}
+        />
       </section>
 
       {/* Living classrooms */}
@@ -253,7 +263,7 @@ export default async function HomePage() {
       <section id="growing-year" className="wrap sec sec--top0" aria-labelledby="year-title">
         <Eyebrow>The growing year</Eyebrow>
         <Words id="year-title" className="h-xl mt-6" text="Follow the seasons *with us.*" style={{ marginBottom: '3rem' }} />
-        <SeasonCalendar />
+        <SeasonCalendar seasons={home.seasons ?? undefined} />
       </section>
 
       {/* Events */}

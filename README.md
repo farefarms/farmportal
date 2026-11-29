@@ -60,6 +60,12 @@ Whenever you change a collection's fields, run `pnpm migrate:create <name>` and 
 | Marketplace | `/marketplace` | Marketplace global, sign-up, producer interest |
 | Also | `/privacy`, `/accessibility`, `/sitemap.xml`, `/robots.txt` | |
 
+### Editing website pages
+
+The admin's **Settings** group contains **Home page** and **Site settings**. These control the homepage content, global navigation, menu, footer, contact information, and garden details. The **Pages** group contains **Page content**, where editors can update the main copy and repeatable sections across Our Roots, Learn, Land & Gardens, Food & Culture, Events, Get Involved, Marketplace, Privacy, and Accessibility.
+
+Collections remain the source of truth for repeatable content such as crops, articles, events, recipes, and stories. Upload images in **Media**, then select them in the relevant content fields. After changing CMS fields in production code, create and commit a Payload migration before deploying.
+
 ### Content models (from the brief)
 
 - **Crop profile**: name, scientific name, regional names, origin, cultural and community context, growing zone, planting steps, culinary uses, seed saving, images, sources, contributor, reviewer, related resources and future products.

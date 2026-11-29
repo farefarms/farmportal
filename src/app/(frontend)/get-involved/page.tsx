@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 import { Cta } from '@/components/Cta'
 import { ContributeForm, VolunteerForm } from '@/components/forms/Forms'
 import { Btn, Eyebrow, Icon, type IconName, pad2, PageHero, Words } from '@/components/ui'
-import { getSiteSettings } from '@/lib/queries'
+import { getPageContent, getSiteSettings } from '@/lib/queries'
 
 export const metadata: Metadata = {
   title: 'Get Involved',
@@ -18,7 +18,7 @@ const PATHS: { label: string; href: string; icon: IconName }[] = [
   { label: 'Partner', href: '#partner', icon: 'handshake' },
 ]
 
-const ROLES = ['Weekly garden workdays', 'Event & kitchen crew', 'Youth mentorship', 'Skilled volunteering']
+const FALLBACK_ROLES = ['Weekly garden workdays', 'Event & kitchen crew', 'Youth mentorship', 'Skilled volunteering']
 
 const CONTRIBUTE_STEPS = [
   'Tell us what you’d like to share.',
@@ -28,14 +28,15 @@ const CONTRIBUTE_STEPS = [
 ]
 
 export default async function GetInvolvedPage() {
-  const settings = await getSiteSettings()
+  const [settings, page] = await Promise.all([getSiteSettings(), getPageContent()])
+  const roles = page.involvedRoles?.length ? page.involvedRoles.map((role) => role.label) : FALLBACK_ROLES
   return (
     <>
       <PageHero
         id="gi-title"
-        eyebrow="Get Involved"
-        title="Many hands make *a harvest.*"
-        intro="Whether you have an afternoon, an organization, or knowledge to share — there’s a place for you in the garden."
+        eyebrow={page.involvedEyebrow || 'Get Involved'}
+        title={page.involvedTitle || 'Many hands make *a harvest.*'}
+        intro={page.involvedIntro || 'Whether you have an afternoon, an organization, or knowledge to share — there’s a place for you in the garden.'}
       />
 
       <section className="wrap sec" aria-label="Ways to take part">
@@ -55,10 +56,10 @@ export default async function GetInvolvedPage() {
             <Eyebrow>Volunteer</Eyebrow>
             <Words as="h2" id="vol-title" className="h-lg mt-6" text="Get your hands *in the soil.*" />
             <p className="lead mt-6" data-reveal>
-              Join garden workdays, help at gatherings, mentor young growers, or lend skills like carpentry, design, and storytelling.
+              {page.involvedVolunteerIntro || 'Join garden workdays, help at gatherings, mentor young growers, or lend skills like carpentry, design, and storytelling.'}
             </p>
             <ul className="boxes mt-8" data-reveal>
-              {ROLES.map((r) => (
+              {roles.map((r) => (
                 <li key={r}>{r}</li>
               ))}
             </ul>
@@ -76,7 +77,7 @@ export default async function GetInvolvedPage() {
             <Eyebrow>Contribute knowledge</Eyebrow>
             <Words id="k-title" className="h-lg mt-6" text="Share what *you carry.*" />
             <p className="lead mt-6" data-reveal>
-              Recipes, oral histories, and growing knowledge. Nothing is published until it has been reviewed with you.
+              {page.involvedContributeIntro || 'Recipes, oral histories, and growing knowledge. Nothing is published until it has been reviewed with you.'}
             </p>
             <ol className="lines mt-10" data-reveal>
               {CONTRIBUTE_STEPS.map((s, i) => (

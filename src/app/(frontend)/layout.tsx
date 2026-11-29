@@ -41,7 +41,15 @@ export default async function FrontendLayout({ children }: { children: ReactNode
             </span>
           </span>
         </div>
-        <Header email={settings.contactEmail} place={settings.gardenName ? `${settings.gardenName}` : 'Vancouver, BC'} />
+        <Header
+          email={settings.contactEmail}
+          place={settings.gardenName ? `${settings.gardenName}` : 'Vancouver, BC'}
+          navigation={settings.navigation ?? undefined}
+          menu={settings.menu ?? undefined}
+          getInvolvedLabel={settings.headerGetInvolvedLabel ?? undefined}
+          searchLabel={settings.headerSearchLabel ?? undefined}
+          menuCaption={settings.menuCaption ?? undefined}
+        />
         <main id="main">{children}</main>
         <Footer />
         <Motion />

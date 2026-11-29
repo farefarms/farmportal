@@ -6,7 +6,7 @@ import { CropCard, LibraryCard } from '@/components/cards'
 import { Cta } from '@/components/Cta'
 import { SeasonCalendar } from '@/components/SeasonCalendar'
 import { Btn, Eyebrow, Icon, PageHero, SectionHead, Words } from '@/components/ui'
-import { listCrops, listTopics, searchLibrary } from '@/lib/queries'
+import { getPageContent, listCrops, listTopics, searchLibrary } from '@/lib/queries'
 import { RESOURCE_TYPE_LABELS } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Search
   const topic = one(sp.topic)
   const type = one(sp.type)
 
-  const [topics, results, crops] = await Promise.all([listTopics(), searchLibrary({ q, topic, type }), listCrops()])
+  const [topics, results, crops, page] = await Promise.all([listTopics(), searchLibrary({ q, topic, type }), listCrops(), getPageContent()])
   const hrefWith = (next: Record<string, string>) => {
     const params = new URLSearchParams()
     const merged = { q, topic, type, ...next }
@@ -40,9 +40,9 @@ export default async function LearnPage({ searchParams }: { searchParams: Search
     <>
       <PageHero
         id="lib-title"
-        eyebrow="Learn"
-        title="Knowledge *Library.*"
-        intro="Learn about African farming traditions, culturally significant crops, ancestral food practices, sustainable agriculture, and the connections between land, food, history, and identity."
+        eyebrow={page.learnEyebrow || 'Learn'}
+        title={page.learnTitle || 'Knowledge *Library.*'}
+        intro={page.learnIntro || 'Learn about African farming traditions, culturally significant crops, ancestral food practices, sustainable agriculture, and the connections between land, food, history, and identity.'}
       >
         <form action="/learn" method="get" role="search" aria-label="Search the Knowledge Library" className="search">
           {topic ? <input type="hidden" name="topic" value={topic} /> : null}
@@ -114,9 +114,9 @@ export default async function LearnPage({ searchParams }: { searchParams: Search
           </div>
         ) : (
           <div className="empty stack" style={{ alignItems: 'flex-start', '--gap': '1rem' } as CSSProperties}>
-            <p className="h-md">Nothing here yet.</p>
+            <p className="h-md">{page.learnEmptyTitle || 'Nothing here yet.'}</p>
             <p className="soft mw-xl">
-              New articles are researched with community reviewers and appear here once they’re sourced and reviewed. Have something to add?
+              {page.learnEmptyText || 'New articles are researched with community reviewers and appear here once they’re sourced and reviewed. Have something to add?'}
             </p>
             <div className="row">
               <Btn href="/learn#results" variant="line" icon={null}>
